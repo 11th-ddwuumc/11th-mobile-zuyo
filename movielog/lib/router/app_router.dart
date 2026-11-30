@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:movielog/core/session/session_guard.dart';
 import 'package:movielog/core/storage/member_id_storage.dart';
+import 'package:movielog/screen/about_screen.dart';
 import 'package:movielog/screen/home/home_screen.dart';
 import 'package:movielog/screen/login/login_screen.dart';
 import 'package:movielog/screen/main_screen.dart';
@@ -13,11 +14,13 @@ import 'package:movielog/screen/profile/my_ratings_screen.dart';
 import 'package:movielog/screen/profile/profile_screen.dart';
 import 'package:movielog/screen/signup/signup_screen.dart';
 import 'package:movielog/screen/splash_screen.dart';
+import 'package:movielog/services/app_info_service.dart';
 import 'package:movielog/services/member_api_service.dart';
 import 'package:movielog/services/favorite_api_service.dart';
 import 'package:movielog/services/sign_up_service.dart';
 import 'package:movielog/services/rating_api_service.dart';
 import 'package:movielog/services/tmdb_movie_service.dart';
+import 'package:movielog/view_models/about_view_model.dart';
 import 'package:movielog/view_models/auth_view_model.dart';
 import 'package:movielog/view_models/edit_profile_view_model.dart';
 import 'package:movielog/view_models/favorite_detail_view_model.dart';
@@ -170,6 +173,14 @@ class AppRouter {
               path: '/my',
               builder: (context, state) => const ProfileScreen(),
               routes: [
+                GoRoute(
+                  path: 'about',
+                  parentNavigatorKey: rootNavigatorKey,
+                  builder: (context, state) => ChangeNotifierProvider(
+                    create: (_) => AboutViewModel(AppInfoService())..load(),
+                    child: const AboutScreen(),
+                  ),
+                ),
                 GoRoute(
                   path: 'ratings', // 최종 경로: /my/ratings
                   parentNavigatorKey: AppRouter.rootNavigatorKey, // root Navigator 위에 표시해 하단 NavigationBar를 가립니다.
